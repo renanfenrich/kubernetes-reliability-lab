@@ -1,0 +1,13 @@
+misconfigurations:
+  - id: AVD-DS-0026
+    paths:
+      - Dockerfile
+    statement: Kubernetes startup, readiness, and liveness probes own health checks; the scratch image has no probe client.
+  - id: AVD-KSV-0110
+    paths:
+      - charts/reliability-lab/templates/deployment.yaml
+    statement: Helm installs with namespace reliability-lab; Trivy renders the chart with a synthetic default release namespace.
+  - id: AVD-KSV-0125
+    paths:
+      - charts/reliability-lab/templates/deployment.yaml
+    statement: The image is built locally and loaded directly into the isolated kind nodes; no external registry is used.

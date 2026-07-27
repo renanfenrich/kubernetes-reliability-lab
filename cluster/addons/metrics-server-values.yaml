@@ -1,0 +1,10 @@
+args:
+  - --kubelet-insecure-tls
+  - --kubelet-preferred-address-types=InternalIP,Hostname,ExternalIP
+resources:
+  requests:
+    cpu: 25m
+    memory: 40Mi
+  limits:
+    cpu: 100m
+    memory: 100Mi

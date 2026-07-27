@@ -1,0 +1,35 @@
+replicaCount: 2
+
+image:
+  repository: local/reliability-api
+  tag: "0.1.0"
+  pullPolicy: IfNotPresent
+
+config:
+  message: "Kubernetes reliability lab is healthy"
+  memoryAllocationMB: 0
+
+service:
+  port: 80
+
+ingress:
+  enabled: true
+  className: nginx
+  host: lab.local
+
+resources:
+  requests:
+    cpu: 25m
+    memory: 24Mi
+  limits:
+    cpu: 250m
+    memory: 64Mi
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 4
+  targetCPUUtilizationPercentage: 70
+
+podDisruptionBudget:
+  minAvailable: 1
