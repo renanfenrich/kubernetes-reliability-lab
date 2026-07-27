@@ -1,0 +1,22 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: {{ include "reliability-lab.name" . }}
+  labels:
+    {{- include "reliability-lab.labels" . | nindent 4 }}
+rules: []
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: {{ include "reliability-lab.name" . }}
+  labels:
+    {{- include "reliability-lab.labels" . | nindent 4 }}
+subjects:
+  - kind: ServiceAccount
+    name: {{ include "reliability-lab.name" . }}
+    namespace: {{ .Release.Namespace }}
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: {{ include "reliability-lab.name" . }}

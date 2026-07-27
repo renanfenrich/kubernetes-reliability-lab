@@ -1,0 +1,31 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: reliability-api-slo
+  namespace: observability
+  labels:
+    app.kubernetes.io/part-of: kubernetes-reliability-lab
+spec:
+  groups:
+    - name: reliability-api.slo
+      rules:
+        - alert: ReliabilityAPIAvailabilityBudgetBurn
+          expr: |
+            (
+              sum(rate(reliability_api_http_requests_total{code=~"5.."}[5m]))
+              /
+              clamp_min(sum(rate(reliability_api_http_requests_total[5m])), 0.001)
+            ) > (14.4 * 0.001)
+            and
+            (
+              sum(rate(reliability_api_http_requests_total{code=~"5.."}[1h]))
+              /
+              clamp_min(sum(rate(reliability_api_http_requests_total[1h])), 0.001)
+            ) > (14.4 * 0.001)
+          for: 2m
+          labels:
+            severity: page
+            slo: availability
+          annotations:
+            summary: Reliability API is rapidly consuming its error budget
+            description: The 99.9% availability SLO is burning faster than 14.4x over both 5m and 1h windows.
